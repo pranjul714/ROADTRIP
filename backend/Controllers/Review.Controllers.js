@@ -1,4 +1,4 @@
-const Review = require('../Models/Review.Models');
+    const Review = require('../Models/Review.Models');
 const RoadTrip = require('../Models/RoadTrip.Models');
 
 // Input validation
@@ -25,7 +25,7 @@ exports.createReview = async (req, res) => {
         const validation = validateReview(comment, rating);
         if (!validation.isValid) {
             return res.status(400).json({ message: validation.message });
-        }
+        } 
 
         // Check if trip exists
         const trip = await RoadTrip.findById(tripId);

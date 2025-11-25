@@ -23,7 +23,8 @@ const PORT = process.env.PORT || 5000;
 app.use(
   cors({
     origin: [
-      "https://road-trip-planner-alpha.vercel.app"
+          "https://road-trip-planner-alpha.vercel.app",
+        "http://localhost:7072"
     ],
     credentials: true,
   })

@@ -64,7 +64,7 @@ exports.getNearbyPlaces = async (req, res) => {
             name: place.properties.name || 'Unnamed Place',
             address: place.properties.address_line2 || place.properties.address_line1 || '',
             category: place.properties.categories?.find(c => c.startsWith('tourism')) || 
-                     place.properties.categories?.[0] || 'Attraction',
+            place.properties.categories?.[0] || 'Attraction',
             coordinates: place.geometry.coordinates,
             distance: place.properties.distance,
             rating: place.properties.rating,

@@ -12,12 +12,12 @@ const validateInput = (fields) => {
     return { isValid: true };
 };
 
-// User Registration
+
 exports.register = async (req, res) => {
     try {
         const { name, username, email, password } = req.body;
 
-        // Input validation
+        
         const validation = validateInput({ name, username, email, password });
         if (!validation.isValid) {
             return res.status(400).json({ message: validation.message });
@@ -26,12 +26,12 @@ exports.register = async (req, res) => {
         // Email validation
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(email)) {
-            return res.status(400).json({ message: 'Please enter a valid email address' });
+            return res.status(400).json({ message: 'Please enter a plausible email address' });
         }
 
         // Password validation
         if (password.length < 6) {
-            return res.status(400).json({ message: 'Password must be at least 6 characters long' });
+            return res.status(400).json({ message: 'Password must be at least of 6 characters' });
         }
 
         // Check if user already exists
@@ -61,7 +61,7 @@ exports.register = async (req, res) => {
         const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '7d' });
 
         res.status(201).json({ 
-            message: 'User registered successfully',
+            message: 'User Registered Successfully',
             token,
             user: {
                 id: user.id,
@@ -72,7 +72,7 @@ exports.register = async (req, res) => {
         });
 
     } catch (error) {
-        console.error('Registration error:', error.message);
+        console.error('Registration Error:', error.message);
         res.status(500).json({ message: 'Server Error during registration' });
     }
 };
@@ -90,12 +90,12 @@ exports.login = async (req, res) => {
 
         const user = await User.findOne({ email: email.toLowerCase().trim() });
         if (!user) {
-            return res.status(400).json({ message: 'Invalid email or password' });
+            return res.status(400).json({ message: 'Invalid Email or Password' });
         }
 
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch) {
-            return res.status(400).json({ message: 'Invalid email or password' });
+            return res.status(400).json({ message: 'Invalid Email or Password' });
         }
 
         const payload = { user: { id: user.id } };
@@ -112,8 +112,8 @@ exports.login = async (req, res) => {
         });
 
     } catch (error) {
-        console.error('Login error:', error.message);
-        res.status(500).json({ message: 'Server error during login' });
+        console.error('Login Error:', error.message);
+        res.status(500).json({ message: 'Server Error during login' });
     }
 };
 
